@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – Wahyu Firmansyah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d0d0d; --bg2: #141414; --bg3: #1a1a1a;
+    --text: #f0ede6; --text2: #a09e99;
+    --accent: #c9a84c; --accent2: #e8c97a;
+    --border: rgba(255,255,255,0.08);
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(13,13,13,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.875rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  .page-header { padding: 10rem 4rem 4rem; border-bottom: 1px solid var(--border); }
+  .page-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: block; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--text); line-height: 1.1; }
+  .page-desc { color: var(--text2); font-weight: 300; margin-top: 1rem; max-width: 500px; }
+
+  .section { padding: 5rem 4rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+
+  .info-block { margin-bottom: 2.5rem; }
+  .info-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; display: block; }
+  .info-value { font-size: 0.95rem; color: var(--text); font-weight: 400; }
+  .info-value a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+  .info-value a:hover { color: var(--accent); }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  .social-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .social-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.85rem 1.25rem;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 2px; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-item:hover { border-color: rgba(201,168,76,0.3); background: var(--bg2); }
+  .social-name { font-size: 0.875rem; color: var(--text); }
+  .social-handle { font-size: 0.8rem; color: var(--text2); }
+  .social-arrow { font-size: 0.75rem; color: var(--accent); }
+
+  .form-group { margin-bottom: 1.5rem; }
+  label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text2); margin-bottom: 0.5rem; display: block; }
+  input, textarea, select {
+    width: 100%; background: var(--bg3);
+    border: 1px solid var(--border); border-radius: 2px;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 300;
+    padding: 0.85rem 1rem;
+    transition: border-color 0.2s; outline: none;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: rgba(201,168,76,0.4); }
+  input::placeholder, textarea::placeholder { color: var(--text2); opacity: 0.5; }
+  textarea { resize: vertical; min-height: 140px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-primary {
+    background: var(--accent); color: #0d0d0d;
+    padding: 0.9rem 2.5rem; border-radius: 2px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 0.875rem;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.2s;
+    display: inline-block; width: 100%;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .success-msg {
+    display: none; background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25); border-radius: 2px;
+    padding: 1rem 1.25rem; margin-top: 1rem;
+    font-size: 0.875rem; color: var(--accent); text-align: center;
+  }
+
+  .availability {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .dot-green { width: 8px; height: 8px; border-radius: 50%; background: #4caf7d; flex-shrink: 0; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .availability-text { font-size: 0.85rem; color: var(--text2); }
+  .availability-text strong { color: var(--text); font-weight: 500; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.8rem; color: var(--text2); }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">WF</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="page-tag">Hubungi Saya</span>
+  <h1>Get in Touch</h1>
+  <p class="page-desc">Punya pertanyaan, tawaran kerja sama, atau sekadar ingin berkenalan? Saya terbuka untuk semua.</p>
+</div>
+
+<section class="section">
+  <div class="contact-grid">
+
+    <div>
+      <div class="availability">
+        <div class="dot-green"></div>
+        <span class="availability-text"><strong>Tersedia</strong> untuk peluang baru</span>
+      </div>
+
+      <div class="info-block">
+        <span class="info-label">Email</span>
+        <div class="info-value"><a href="mailto:wahyufirmansyah5454@gmail.com">wahyufirmansyah5454@gmail.com</a></div>
+      </div>
+      <div class="info-block">
+        <span class="info-label">Telepon / WhatsApp</span>
+        <div class="info-value"><a href="tel:+6289563028164">0895630281640</a></div>
+      </div>
+      <div class="info-block">
+        <span class="info-label">Lokasi</span>
+        <div class="info-value">Surabaya, Jawa Timur, Indonesia</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="info-label" style="margin-bottom:0.75rem;">Media Sosial</div>
+      <div class="social-links">
+        <a href="mailto:wahyufirmansyah5454@gmail.com" class="social-item">
+          <span class="social-name">Email</span>
+          <span class="social-handle">wahyufirmansyah5454@gmail.com</span>
+          <span class="social-arrow">↗</span>
+        </a>
+        <a href="https://wa.me/6289563028164" class="social-item">
+          <span class="social-name">WhatsApp</span>
+          <span class="social-handle">0895630281640</span>
+          <span class="social-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="email@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="subject">Subjek</label>
+          <select id="subject">
+            <option value="" disabled selected>Pilih topik...</option>
+            <option value="kerja">Tawaran Kerja</option>
+            <option value="kolaborasi">Kolaborasi</option>
+            <option value="organisasi">Organisasi / Komunitas</option>
+            <option value="lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Pesan</label>
+          <textarea id="message" placeholder="Tulis pesan Anda di sini..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Kirim Pesan</button>
+        <div class="success-msg" id="success-msg">
+          Pesan berhasil dikirim! Saya akan segera menghubungi Anda.
+        </div>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 Wahyu Firmansyah. All rights reserved.</span>
+  <span class="footer-brand">WF</span>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.btn-primary');
+  btn.textContent = 'Mengirim...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('success-msg').style.display = 'block';
+    btn.textContent = 'Terkirim ✓';
+    btn.style.background = '#4caf7d';
+  }, 1200);
+}
+</script>
+</body>
+</html>

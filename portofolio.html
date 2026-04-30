@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio – Wahyu Firmansyah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d0d0d; --bg2: #141414; --bg3: #1a1a1a;
+    --text: #f0ede6; --text2: #a09e99;
+    --accent: #c9a84c; --accent2: #e8c97a;
+    --border: rgba(255,255,255,0.08);
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(13,13,13,0.85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--text2); text-decoration: none; font-size: 0.875rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  .page-header { padding: 10rem 4rem 4rem; border-bottom: 1px solid var(--border); }
+  .page-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; display: block; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--text); line-height: 1.1; }
+  .page-desc { color: var(--text2); font-weight: 300; margin-top: 1rem; max-width: 500px; }
+
+  .section { padding: 5rem 4rem; }
+
+  .filter-bar { display: flex; gap: 0.75rem; margin-bottom: 3rem; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 0.5rem 1.25rem; border-radius: 2rem;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--text2); font-size: 0.8rem; letter-spacing: 0.06em;
+    text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(201,168,76,0.06); }
+
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+  .card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 2px; overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+
+  .card-header {
+    padding: 1.75rem 1.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .card-icon {
+    width: 42px; height: 42px; border-radius: 2px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .card-badge {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.25rem 0.75rem; border-radius: 2rem;
+  }
+  .card-body { padding: 1.25rem 1.75rem 1.75rem; flex: 1; }
+  .card-date { font-size: 0.75rem; color: var(--text2); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text); margin-bottom: 0.35rem; }
+  .card-place { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.75rem; }
+  .card-desc { font-size: 0.875rem; color: var(--text2); font-weight: 300; line-height: 1.7; }
+
+  .card-tags { padding: 0 1.75rem 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 2px;
+    background: var(--bg3); color: var(--text2); border: 1px solid var(--border);
+    letter-spacing: 0.04em;
+  }
+
+  .section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; display: block; }
+  h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--text); margin-bottom: 2rem; }
+
+  .org-timeline { position: relative; padding-left: 2rem; }
+  .org-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 0.4rem;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+  }
+  .tl-date { font-size: 0.75rem; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 0.3rem; }
+  .tl-title { font-size: 1rem; font-weight: 500; color: var(--text); margin-bottom: 0.15rem; }
+  .tl-place { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem; }
+  .tl-desc { font-size: 0.85rem; color: var(--text2); font-weight: 300; line-height: 1.7; }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.8rem; color: var(--text2); }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">WF</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="page-tag">Rekam Jejak</span>
+  <h1>Portfolio</h1>
+  <p class="page-desc">Kumpulan pengalaman kerja dan keterlibatan organisasi yang telah membentuk saya.</p>
+</div>
+
+<section class="section">
+  <span class="section-label">Pengalaman Kerja</span>
+  <h2>Riwayat Pekerjaan</h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">Semua</button>
+    <button class="filter-btn" onclick="filterCards('operasional', this)">Operasional</button>
+    <button class="filter-btn" onclick="filterCards('logistik', this)">Logistik</button>
+    <button class="filter-btn" onclick="filterCards('pelayanan', this)">Pelayanan</button>
+  </div>
+
+  <div class="portfolio-grid" id="card-grid">
+
+    <div class="card" data-cat="pelayanan">
+      <div class="card-header">
+        <div class="card-icon">☕</div>
+        <span class="card-badge">Pelayanan</span>
+      </div>
+      <div class="card-body">
+        <div class="card-date">Mei 2024 – Juli 2024</div>
+        <div class="card-title">Waitress</div>
+        <div class="card-place">Kedai A Mok</div>
+        <div class="card-desc">Memberikan rekomendasi menu, mencatat pesanan secara teliti, mengantarkan pesanan sesuai standar operasional, dan menangani keluhan pelanggan secara profesional.</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Customer Service</span>
+        <span class="tag">Komunikasi</span>
+        <span class="tag">Problem Solving</span>
+      </div>
+    </div>
+
+    <div class="card" data-cat="logistik">
+      <div class="card-header">
+        <div class="card-icon">📦</div>
+        <span class="card-badge">Logistik</span>
+      </div>
+      <div class="card-body">
+        <div class="card-date">Maret 2024 – April 2024</div>
+        <div class="card-title">Prosesor</div>
+        <div class="card-place">JNE Sidoarjo</div>
+        <div class="card-desc">Mengelola dan menyortir paket berdasarkan area, input data & scan barcode, mengawasi bongkar muat, serta menyusun laporan harian jumlah paket.</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Data Entry</span>
+        <span class="tag">Barcode Scanning</span>
+        <span class="tag">Laporan Harian</span>
+      </div>
+    </div>
+
+    <div class="card" data-cat="logistik">
+      <div class="card-header">
+        <div class="card-icon">🚚</div>
+        <span class="card-badge">Logistik</span>
+      </div>
+      <div class="card-body">
+        <div class="card-date">Desember 2023 – Maret 2024</div>
+        <div class="card-title">Prosesor</div>
+        <div class="card-place">JNT Surabaya</div>
+        <div class="card-desc">Menyortir paket, memastikan pelabelan barcode, mengawasi proses loading/unloading, dan berkoordinasi dengan kurir untuk ketepatan pengiriman.</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Koordinasi Tim</span>
+        <span class="tag">Manajemen Paket</span>
+        <span class="tag">Ketepatan Waktu</span>
+      </div>
+    </div>
+
+    <div class="card" data-cat="operasional">
+      <div class="card-header">
+        <div class="card-icon">🖨️</div>
+        <span class="card-badge">Operasional</span>
+      </div>
+      <div class="card-body">
+        <div class="card-date">Agustus 2023 – September 2023</div>
+        <div class="card-title">Staff Operasional</div>
+        <div class="card-place">Fina Pustaka Surabaya</div>
+        <div class="card-desc">Mengoperasikan mesin cetak, menyesuaikan pengaturan sesuai spesifikasi, memeriksa kualitas hasil cetakan, dan membantu pelanggan memilih jenis cetakan.</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Quality Control</span>
+        <span class="tag">Operasional Mesin</span>
+        <span class="tag">Konsultasi Pelanggan</span>
+      </div>
+    </div>
+
+    <div class="card" data-cat="pelayanan operasional">
+      <div class="card-header">
+        <div class="card-icon">🫖</div>
+        <span class="card-badge">Pelayanan</span>
+      </div>
+      <div class="card-body">
+        <div class="card-date">Juni 2023 – Juli 2023</div>
+        <div class="card-title">Staff Operasional</div>
+        <div class="card-place">Kedai 4K Surabaya</div>
+        <div class="card-desc">Mengelola transaksi tunai & non-tunai, menyiapkan minuman dan makanan, menjaga kebersihan area, dan mengelola stok bahan baku.</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag">Kasir</span>
+        <span class="tag">Barista</span>
+        <span class="tag">Manajemen Stok</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" style="background: var(--bg2);">
+  <span class="section-label">Sosial & Kemasyarakatan</span>
+  <h2>Keterlibatan Organisasi</h2>
+  <div class="org-timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">April 2024 – Sekarang</div>
+      <div class="tl-title">Ketua Komisi II – DPM Fakultas Hukum</div>
+      <div class="tl-place">Universitas Muhammadiyah Surabaya</div>
+      <div class="tl-desc">Pengawasan kebijakan BEM, penyerapan aspirasi mahasiswa, kajian kebijakan UKT, dan advokasi isu hukum kepada mahasiswa.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">Juni 2024</div>
+      <div class="tl-title">Ketua Pelaksana Bakti Sosial 2024 – IMM</div>
+      <div class="tl-place">Ikatan Mahasiswa Muhammadiyah</div>
+      <div class="tl-desc">Memimpin kegiatan bakti sosial dengan realisasi bantuan Rp5.000.000 untuk pembangunan pencahayaan pemakaman setempat.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">Desember 2022 – Sekarang</div>
+      <div class="tl-title">Anggota Bidang Sosial – IMM</div>
+      <div class="tl-place">Ikatan Mahasiswa Muhammadiyah</div>
+      <div class="tl-desc">Kegiatan mingguan di rumah binaan, lapak baca & lapak buku, bakti sosial bulanan, dan donasi untuk korban bencana.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">September 2024</div>
+      <div class="tl-title">Volunteer – Greenpeace</div>
+      <div class="tl-place">Greenpeace Indonesia</div>
+      <div class="tl-desc">Partisipasi kampanye lingkungan, edukasi masyarakat tentang pelestarian alam, dan pengembangan strategi kampanye.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-date">Januari 2020 – Sekarang</div>
+      <div class="tl-title">Fasilitator Komunitas – Ruang Merdeka</div>
+      <div class="tl-place">Komunitas Rumah Kolektif Surabaya</div>
+      <div class="tl-desc">Mendirikan rumah kolektif untuk meningkatkan minat literasi, menyediakan ruang solidaritas, dan menyelenggarakan lapak baca mingguan di taman kota.</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 Wahyu Firmansyah. All rights reserved.</span>
+  <span class="footer-brand">WF</span>
+</footer>
+
+<script>
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat.includes(cat)) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+</body>
+</html>
